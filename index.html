@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathForge - Arithmetic Practice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between p-3 sm:p-6">
+
+    <!-- Top Header & Stats -->
+    <header class="w-full max-w-2xl flex flex-wrap items-center justify-between gap-3 bg-slate-900 border-2 border-slate-700 rounded-2xl p-4 shadow-2xl">
+        <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-lg border-2 border-amber-300">
+                <span class="text-2xl font-black text-slate-950">×</span>
+            </div>
+            <div>
+                <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white leading-none">MATHFORGE</h1>
+                <p class="text-xs font-extrabold text-amber-400 tracking-wider uppercase mt-1">Arithmetic Practice</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+            <div class="bg-slate-800 border-2 border-orange-500/60 rounded-xl px-3 py-1.5 text-center">
+                <div class="text-[10px] font-extrabold text-orange-300 uppercase tracking-wider">Streak</div>
+                <div id="streak-display" class="text-lg font-black text-orange-400">0 🔥</div>
+            </div>
+            <div class="bg-slate-800 border-2 border-emerald-500/60 rounded-xl px-3.5 py-1.5 text-center">
+                <div class="text-[10px] font-extrabold text-emerald-300 uppercase tracking-wider">Score</div>
+                <div id="score-display" class="text-lg font-black text-emerald-400">0</div>
+            </div>
+            <button id="btn-sound" title="Toggle Sound" class="btn-strong bg-slate-800 hover:bg-slate-700 text-white p-3 rounded-xl border-2 border-slate-600 shadow-[0_4px_0_#334155] text-lg leading-none">
+                🔊
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Game Container -->
+    <main class="w-full max-w-2xl flex-1 flex flex-col items-center justify-center my-4 gap-4 sm:gap-5">
+
+        <!-- Operation and Number Selector -->
+        <section class="w-full bg-slate-900/90 border-2 border-slate-700 rounded-2xl p-3 sm:p-4 shadow-xl">
+            <div class="flex items-center justify-between mb-2.5 gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Choose Operation</span>
+                <span id="accuracy-display" class="text-xs font-extrabold uppercase tracking-wider text-sky-400 whitespace-nowrap">Accuracy: 100%</span>
+            </div>
+            <div id="operation-selector" class="grid grid-cols-4 gap-2 mb-3">
+                <!-- Operation buttons injected by JS -->
+            </div>
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Number Range</span>
+            </div>
+            <div id="range-selector" class="flex flex-wrap gap-1.5 sm:gap-2 justify-center">
+                <!-- Range buttons injected by JS -->
+            </div>
+        </section>
+
+        <!-- Strong Feedback Banner (Correct / Wrong) -->
+        <div id="feedback-banner" class="w-full min-h-[60px] rounded-2xl flex items-center justify-center px-4 py-3 font-black text-base sm:text-xl tracking-wide transition-all duration-200 border-2 border-slate-700 bg-slate-800/80 text-slate-300 shadow-lg text-center">
+            Choose the correct answer below!
+        </div>
+
+        <!-- Question Card -->
+        <div id="question-card" class="w-full bg-gradient-to-b from-slate-800 to-slate-900 border-4 border-indigo-500/70 rounded-3xl p-6 sm:p-10 flex flex-col items-center justify-center shadow-2xl">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-300 mb-2">Solve This</span>
+            <div id="question-text" class="text-5xl sm:text-7xl font-black text-white tracking-tight drop-shadow-md">
+                7 × 8 = ?
+            </div>
+        </div>
+
+        <!-- 4 Strong Answer Buttons -->
+        <div id="answers-grid" class="w-full grid grid-cols-2 gap-3.5 sm:gap-4">
+            <!-- Answer buttons injected by JS -->
+        </div>
+
+        <!-- Bottom Action Controls -->
+        <div class="w-full flex gap-3">
+            <button id="btn-skip" class="flex-1 btn-strong bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-base sm:text-lg py-3.5 px-4 rounded-xl border-2 border-amber-300 shadow-[0_6px_0_#B45309] uppercase tracking-wider">
+                ↻ Skip Question
+            </button>
+            <button id="btn-reset" class="btn-strong bg-rose-600 hover:bg-rose-500 text-white font-black text-base sm:text-lg py-3.5 px-5 rounded-xl border-2 border-rose-400 shadow-[0_6px_0_#9F1239] uppercase tracking-wider">
+                Reset Stats
+            </button>
+        </div>
+
+        <!-- Past Answers -->
+        <section class="w-full bg-slate-900/90 border-2 border-slate-700 rounded-2xl p-3 sm:p-4 shadow-xl">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Past Answers</span>
+                <button id="btn-clear-history" class="text-xs font-extrabold uppercase tracking-wider text-slate-400 hover:text-white">Clear</button>
+            </div>
+            <div id="history-list" class="space-y-2 max-h-64 overflow-y-auto">
+                <p id="history-empty" class="text-sm text-slate-500 text-center py-4">No answers yet.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-xs text-slate-500 font-semibold text-center">
+        Tip: You can press keys <kbd class="bg-slate-800 px-1.5 py-0.5 rounded text-slate-300">1</kbd> <kbd class="bg-slate-800 px-1.5 py-0.5 rounded text-slate-300">2</kbd> <kbd class="bg-slate-800 px-1.5 py-0.5 rounded text-slate-300">3</kbd> <kbd class="bg-slate-800 px-1.5 py-0.5 rounded text-slate-300">4</kbd> on your keyboard to answer fast!
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
